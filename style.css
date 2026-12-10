@@ -1,0 +1,267 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fff;
+    color: #222;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.logo {
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #bd805b;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #222;
+}
+
+button, .shop-btn {
+    background: #bd805b;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover, .shop-btn:hover {
+    background: #222;
+}
+
+.hero {
+    height: 520px;
+    background:
+    linear-gradient(90deg, #0009, #0002),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600")
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    animation: slideIn 1s ease;
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin: 20px 0;
+}
+
+.shop-btn {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 25px;
+}
+
+.features {
+    display: flex;
+    justify-content: space-around;
+    padding: 30px;
+    background: #f8f3ef;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.shop {
+    padding: 65px 6%;
+    text-align: center;
+}
+
+.shop h2 {
+    font-size: 32px;
+}
+
+#search {
+    width: 70%;
+    max-width: 500px;
+    margin: 25px auto;
+}
+
+input, select {
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.categories {
+    margin: 20px;
+}
+
+.categories button {
+    margin: 5px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.product {
+    background: #fff;
+    box-shadow: 0 4px 15px #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .3s;
+    text-align: left;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+}
+
+.product img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.product h3, .product p {
+    padding: 8px 15px;
+}
+
+.product button {
+    margin: 10px 15px 15px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-box {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    max-width: 100%;
+    border-radius: 12px;
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#adminPanel {
+    padding: 40px 6%;
+    background: #f5f5f5;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.stats div {
+    background: white;
+    padding: 25px;
+    flex: 1;
+    min-width: 150px;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.admin-item {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    background: #222;
+    color: white;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media(max-width: 850px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media(max-width: 500px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero {
+        height: 420px;
+    }
+}
+
